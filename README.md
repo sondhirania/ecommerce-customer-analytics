@@ -27,7 +27,8 @@ dashboard/   Power BI file and screenshots
    pip install -r requirements.txt
    ```
 2. **Download the data** into `data/` (see [data/README.md](data/README.md)).
-3. **MySQL:** install MySQL 8+ and start the server. Then create the database and user
-   as described at the top of [sql/00_create_database.sql](sql/00_create_database.sql).
-4. **Credentials:** `cp .env.example .env` and fill in the password you chose.
+3. **Credentials:** `cp .env.example .env` and set `DB_PASSWORD` to a password of your choice
+   for the project's database user.
+4. **MySQL:** install MySQL 8+ and start the server, then run `zsh scripts/setup_mysql.sh`
+   (asks for your MySQL root password; creates the `olist` database and the project user).
 5. **Check everything:** `python scripts/check_setup.py`
