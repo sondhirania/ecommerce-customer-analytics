@@ -3,11 +3,11 @@
 # and can Python log in to MySQL?
 # Run: python scripts/check_setup.py
 
-import os
 from pathlib import Path
 
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+
+from db import get_engine
 
 data_folder = Path(__file__).parent.parent / "data"
 
@@ -27,10 +27,6 @@ for name in csv_files:
     print(status, name)
 
 # 2. Log in to MySQL with the details saved in .env
-load_dotenv()
-url = (f"mysql+pymysql://{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}"
-       f"@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_NAME')}")
-
-with create_engine(url).connect() as conn:
+with get_engine().connect() as conn:
     version = conn.execute(text("SELECT VERSION()")).scalar()
     print("OK      MySQL connection, version", version)

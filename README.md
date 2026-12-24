@@ -25,6 +25,9 @@ pip install -r requirements.txt
 cp .env.example .env              # then set DB_PASSWORD in .env
 zsh scripts/setup_mysql.sh        # asks for your MySQL root password
 python scripts/check_setup.py     # should print OK for everything
+python scripts/load_data.py       # create tables and load the CSVs
+python scripts/run_sql.py sql/02_data_quality.sql   # data quality checks
+python scripts/run_sql.py sql/03_clean_orders.sql   # build the clean_orders view
 ```
 
 Download the data first: see [data/README.md](data/README.md).
