@@ -23,7 +23,9 @@ first_order AS (
 returned AS (
     SELECT f.customer_unique_id,
            MAX(DATE(o.order_purchase_timestamp) > DATE(f.order_purchase_timestamp)
-               AND o.order_purchase_timestamp < f.order_purchase_timestamp + INTERVAL 180 DAY) AS returned_180d
+               AND o.order_purchase_timestamp < f.order_purchase_timestamp + INTERVAL 180 DAY) AS returned_180d,
+           -- orders placed on the first shopping day (known by the end of that day)
+           CAST(SUM(DATE(o.order_purchase_timestamp) = DATE(f.order_purchase_timestamp)) AS SIGNED) AS first_day_orders
     FROM first_order f
     JOIN clean_orders o ON o.customer_unique_id = f.customer_unique_id
     GROUP BY f.customer_unique_id
@@ -59,6 +61,7 @@ SELECT f.customer_unique_id,
        f.order_value,
        f.freight_value,
        f.items,
+       ret.first_day_orders,
        DATEDIFF(f.order_delivered_customer_date, f.order_purchase_timestamp)     AS delivery_days,
        DATEDIFF(f.order_delivered_customer_date, f.order_estimated_delivery_date) AS days_late,
        r.review_score,
