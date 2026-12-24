@@ -1,0 +1,22 @@
+# Python packages for the Olist retention project.
+# Install with:  pip install -r requirements.txt  (inside the activated venv)
+
+# --- Data wrangling ---
+pandas          # tables (DataFrames) in Python
+numpy           # fast maths; pandas is built on it
+
+# --- Charts ---
+matplotlib      # the base plotting library
+seaborn         # nicer statistical charts on top of matplotlib
+
+# --- Machine learning (Phase 4) ---
+scikit-learn    # logistic regression, random forest, metrics, train/test tools
+
+# --- Talking to MySQL from Python ---
+sqlalchemy      # a standard "connection" layer that pandas understands
+pymysql         # the actual MySQL driver SQLAlchemy uses
+python-dotenv   # reads your DB password from a .env file so it never goes in code
+
+# --- Notebooks ---
+jupyterlab      # the notebook app
+ipykernel       # lets Jupyter use this project's venv as a "kernel"

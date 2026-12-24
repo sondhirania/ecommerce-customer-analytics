@@ -1,0 +1,22 @@
+# ---- Raw data: too big for GitHub, and Kaggle's licence says download it from them ----
+data/*
+!data/README.md
+
+# ---- Secrets: your MySQL password lives here. NEVER commit it ----
+.env
+
+# ---- Python virtual environment (anyone can rebuild it from requirements.txt) ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# ---- Jupyter's autosave folder ----
+.ipynb_checkpoints/
+
+# ---- Power BI temp/lock files ----
+dashboard/*.pbix.lock
+~$*
+
+# ---- macOS clutter ----
+.DS_Store
