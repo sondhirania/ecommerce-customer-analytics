@@ -2,6 +2,9 @@
 data/*
 !data/README.md
 
+# Power BI exports (re-create with: python scripts/export_powerbi.py)
+outputs/*.csv
+
 # Passwords
 .env
 

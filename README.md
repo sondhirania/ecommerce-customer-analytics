@@ -29,6 +29,7 @@ python scripts/load_data.py       # create tables and load the CSVs
 python scripts/run_sql.py sql/02_data_quality.sql   # data quality checks
 python scripts/run_sql.py sql/03_clean_orders.sql   # build the clean_orders view
 python scripts/run_sql.py sql/04_monthly_trend.sql  # any analysis file 04-09
+python scripts/export_powerbi.py  # CSVs for Power BI -> outputs/ (see dashboard/dashboard_spec.md)
 ```
 
 Download the data first: see [data/README.md](data/README.md).
