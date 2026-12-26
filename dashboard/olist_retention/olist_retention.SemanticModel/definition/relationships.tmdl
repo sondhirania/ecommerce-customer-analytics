@@ -1,0 +1,11 @@
+relationship 2e5e2e14-ca9d-5fbb-874e-41731252da9b
+	fromColumn: orders.customer_unique_id
+	toColumn: customers.customer_unique_id
+
+relationship 1e314ce4-6763-58e3-88bd-b907f90d7a86
+	fromColumn: order_items.order_id
+	toColumn: orders.order_id
+
+relationship e5a8e7e9-ca5a-589e-a350-f1aabc206224
+	fromColumn: orders.purchase_date
+	toColumn: Dates.Date

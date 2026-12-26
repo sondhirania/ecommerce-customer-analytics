@@ -15,3 +15,7 @@ __pycache__/
 
 # Mac
 .DS_Store
+
+# Power BI local cache (rebuilt on Refresh)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

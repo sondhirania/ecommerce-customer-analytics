@@ -1,0 +1,18 @@
+table Dates
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Month = DATE ( YEAR ( Dates[Date] ), MONTH ( Dates[Date] ), 1 )
+		dataType: dateTime
+		formatString: mmm yyyy
+		summarizeBy: none
+
+	partition Dates = calculated
+		mode: import
+		source = CALENDAR ( DATE ( 2016, 9, 1 ), DATE ( 2018, 8, 31 ) )

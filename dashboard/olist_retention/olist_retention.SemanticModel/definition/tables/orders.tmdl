@@ -1,0 +1,119 @@
+table orders
+
+	measure 'Total Revenue' = SUM ( orders[order_value] )
+		formatString: R$ #,0
+
+	measure 'Total Orders' = COUNTROWS ( orders )
+		formatString: #,0
+
+	measure 'AOV' = DIVIDE ( [Total Revenue], [Total Orders] )
+		formatString: R$ #,0.00
+
+	measure 'Late Delivery %' = DIVIDE ( CALCULATE ( [Total Orders], orders[is_late] = 1 ), [Total Orders] )
+		formatString: 0.00%
+
+	measure 'Avg Review' = AVERAGE ( orders[review_score] )
+		formatString: 0.00
+
+	measure 'Bad Review %' = DIVIDE ( CALCULATE ( COUNTROWS ( orders ), orders[review_score] <= 2 ), CALCULATE ( COUNTROWS ( orders ), NOT ISBLANK ( orders[review_score] ) ) )
+		formatString: 0.00%
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_unique_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column purchase_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column order_value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: order_value
+
+	column product_value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: product_value
+
+	column freight_value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+	column items
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: items
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: delivery_days
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: days_late
+
+	column is_late
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_late
+
+	column delivery_bucket
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_bucket
+
+	column review_score
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: review_score
+
+	column payment_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column in_full_month
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: in_full_month
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"order_id", text}, {"customer_unique_id", text}, {"purchase_date", date}, {"state", text}, {"order_value", number}, {"product_value", number}, {"freight_value", number}, {"items", Int64.Type}, {"delivery_days", Int64.Type}, {"days_late", Int64.Type}, {"is_late", Int64.Type}, {"delivery_bucket", text}, {"review_score", number}, {"payment_type", text}, {"category", text}, {"in_full_month", Int64.Type}}, "en-US")
+				in
+				    Typed

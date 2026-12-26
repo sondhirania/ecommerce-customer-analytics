@@ -1,0 +1,42 @@
+table order_items
+
+	measure 'Category Revenue' = SUM ( order_items[price] )
+		formatString: R$ #,0
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column price
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: price
+
+	column freight_value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+	partition order_items = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "order_items.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"order_id", text}, {"order_item_id", Int64.Type}, {"category", text}, {"price", number}, {"freight_value", number}}, "en-US")
+				in
+				    Typed

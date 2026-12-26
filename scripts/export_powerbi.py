@@ -1,5 +1,5 @@
 # export_powerbi.py
-# Saves 4 clean CSVs in outputs/ for the Power BI dashboard.
+# Saves clean CSVs in outputs/ for the Power BI dashboard.
 # Run from the project folder: python scripts/export_powerbi.py
 
 import pandas as pd
