@@ -13,7 +13,7 @@ WITH review AS (
 payment AS (
     SELECT order_id, payment_type
     FROM (SELECT order_id, payment_type,
-                 ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY payment_value DESC) AS rn
+                 ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY payment_value DESC, payment_sequential) AS rn
           FROM order_payments) p
     WHERE rn = 1
 ),
@@ -21,7 +21,7 @@ category AS (
     SELECT order_id, category
     FROM (SELECT i.order_id,
                  COALESCE(t.product_category_name_english, p.product_category_name, 'unknown') AS category,
-                 ROW_NUMBER() OVER (PARTITION BY i.order_id ORDER BY i.price DESC) AS rn
+                 ROW_NUMBER() OVER (PARTITION BY i.order_id ORDER BY i.price DESC, i.order_item_id) AS rn
           FROM order_items i
           JOIN products p ON p.product_id = i.product_id
           LEFT JOIN category_translation t ON t.product_category_name = p.product_category_name) x
@@ -51,4 +51,4 @@ FROM clean_orders c
 LEFT JOIN review r     ON r.order_id = c.order_id
 LEFT JOIN payment pay  ON pay.order_id = c.order_id
 LEFT JOIN category cat ON cat.order_id = c.order_id
-ORDER BY purchase_date;
+ORDER BY purchase_date, order_id;

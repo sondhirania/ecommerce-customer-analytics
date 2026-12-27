@@ -41,7 +41,7 @@ ORDER BY orders_placed;
 -- Days between first and second order (for repeat customers)
 WITH numbered AS (
     SELECT customer_unique_id, order_purchase_timestamp,
-           ROW_NUMBER() OVER (PARTITION BY customer_unique_id ORDER BY order_purchase_timestamp) AS order_number
+           ROW_NUMBER() OVER (PARTITION BY customer_unique_id ORDER BY order_purchase_timestamp, order_id) AS order_number
     FROM clean_orders
 ),
 first_two AS (

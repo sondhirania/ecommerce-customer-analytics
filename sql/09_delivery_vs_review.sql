@@ -38,7 +38,7 @@ ORDER BY delivery;
 WITH numbered AS (
     SELECT customer_unique_id, order_purchase_timestamp,
            DATEDIFF(order_delivered_customer_date, order_estimated_delivery_date) > 0 AS was_late,
-           ROW_NUMBER() OVER (PARTITION BY customer_unique_id ORDER BY order_purchase_timestamp) AS order_number
+           ROW_NUMBER() OVER (PARTITION BY customer_unique_id ORDER BY order_purchase_timestamp, order_id) AS order_number
     FROM clean_orders
 ),
 per_customer AS (
