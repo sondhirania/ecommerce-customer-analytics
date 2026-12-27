@@ -77,7 +77,7 @@ DIVIDE (
 Retention % =
 DIVIDE ( SUM ( cohort_retention[active_customers] ), SUM ( cohort_retention[cohort_size] ) )
 
-Priority Targets = CALCULATE ( COUNTROWS ( customers ), customers[priority_target] = 1 )
+Priority Targets = CALCULATE ( COUNTROWS ( customers ), customers[priority_target] = 1 ) + 0   -- "+ 0" shows 0, not (Blank)
 
 Category Revenue = SUM ( order_items[price] )
 

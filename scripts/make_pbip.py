@@ -97,7 +97,8 @@ TABLES = [
         ("Customers", "COUNTROWS ( customers )", "#,0"),
         ("Repeat Customers", "CALCULATE ( COUNTROWS ( customers ), customers[is_repeat] = 1 )", "#,0"),
         ("Repeat Rate %", "DIVIDE ( [Repeat Customers], [Customers] )", "0.00%"),
-        ("Priority Targets", "CALCULATE ( COUNTROWS ( customers ), customers[priority_target] = 1 )", "#,0"),
+        # "+ 0" shows 0 instead of (Blank) when a filter leaves no priority customers
+        ("Priority Targets", "CALCULATE ( COUNTROWS ( customers ), customers[priority_target] = 1 ) + 0", "#,0"),
         # REMOVEFILTERS drops the segment filter -> grand total to divide by (share of total).
         # segment is sorted by segment_order, so the chart filters BOTH columns: remove both.
         ("% of Customers", "DIVIDE ( [Customers], CALCULATE ( [Customers], "

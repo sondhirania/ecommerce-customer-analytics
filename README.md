@@ -83,7 +83,7 @@ rate also means very few positive examples for a model to learn from.
 The Power BI report is one page with KPI cards, the monthly revenue trend, segment shares, a
 cohort retention heatmap, delivery delay vs review score, and the top 10 categories. Each chart's
 title states the finding instead of just naming the chart. Slicers for date, state and segment
-filter everything.
+filter the cards and charts. The cohort heatmap is pre-computed in SQL, so it always shows all customers.
 
 - `dashboard/olist_retention.pbix`: open in Power BI Desktop (the data is already loaded)
 - `dashboard/olist_retention/`: the same report as a Power BI Project (PBIP), saved as text so

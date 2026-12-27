@@ -9,7 +9,7 @@ table customers
 	measure 'Repeat Rate %' = DIVIDE ( [Repeat Customers], [Customers] )
 		formatString: 0.00%
 
-	measure 'Priority Targets' = CALCULATE ( COUNTROWS ( customers ), customers[priority_target] = 1 )
+	measure 'Priority Targets' = CALCULATE ( COUNTROWS ( customers ), customers[priority_target] = 1 ) + 0
 		formatString: #,0
 
 	measure '% of Customers' = DIVIDE ( [Customers], CALCULATE ( [Customers], REMOVEFILTERS ( customers[segment], customers[segment_order] ) ) )
