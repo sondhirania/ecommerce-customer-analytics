@@ -18,6 +18,8 @@ I wanted to answer three things:
 [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle:
 about 100k orders from Sep 2016 to Aug 2018. I used 7 of its CSVs (orders, customers, items,
 payments, reviews, products, category names).
+The data is by Olist and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/);
+the saved Power BI file in `dashboard/` contains a cleaned copy of it.
 
 After cleaning (delivered orders only, with a delivery date and at least one item), there are
 **96,470 orders from 93,350 customers, worth R$ 15,418,395**.
