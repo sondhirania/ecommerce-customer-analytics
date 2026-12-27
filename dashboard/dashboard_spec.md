@@ -177,4 +177,4 @@ If a number differs, check the column types in Power Query and the relationship 
 ## 7. Save
 
 - Save the file as `dashboard/olist_retention.pbix`.
-- Export a screenshot as `dashboard/dashboard.png` (the README links to it).
+- Screenshot saved as `dashboard/dashboard.png` (the README links to it); `dashboard/powerbi_desktop.png` shows it open in Power BI Desktop.

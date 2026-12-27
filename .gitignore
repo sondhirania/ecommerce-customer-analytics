@@ -19,3 +19,6 @@ __pycache__/
 # Power BI local cache (rebuilt on Refresh)
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Saved Power BI file: it embeds the data, so keep it local (rebuild from olist_retention/)
+*.pbix
