@@ -12,10 +12,10 @@ table customers
 	measure 'Priority Targets' = CALCULATE ( COUNTROWS ( customers ), customers[priority_target] = 1 )
 		formatString: #,0
 
-	measure '% of Customers' = DIVIDE ( [Customers], CALCULATE ( [Customers], ALL ( customers[segment] ) ) )
+	measure '% of Customers' = DIVIDE ( [Customers], CALCULATE ( [Customers], REMOVEFILTERS ( customers[segment], customers[segment_order] ) ) )
 		formatString: 0.00%
 
-	measure '% of Revenue' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( customers[segment] ) ) )
+	measure '% of Revenue' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( customers[segment], customers[segment_order] ) ) )
 		formatString: 0.00%
 
 	column customer_unique_id
@@ -112,6 +112,6 @@ table customers
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Headers, {{"customer_unique_id", text}, {"state", text}, {"first_order_date", date}, {"last_order_date", date}, {"orders", Int64.Type}, {"shopping_days", Int64.Type}, {"total_spent", number}, {"cohort_month", date}, {"is_repeat", Int64.Type}, {"recency_days", Int64.Type}, {"r_score", Int64.Type}, {"m_score", Int64.Type}, {"segment", text}, {"segment_order", Int64.Type}, {"priority_target", Int64.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Headers, {{"customer_unique_id", type text}, {"state", type text}, {"first_order_date", type date}, {"last_order_date", type date}, {"orders", Int64.Type}, {"shopping_days", Int64.Type}, {"total_spent", type number}, {"cohort_month", type date}, {"is_repeat", Int64.Type}, {"recency_days", Int64.Type}, {"r_score", Int64.Type}, {"m_score", Int64.Type}, {"segment", type text}, {"segment_order", Int64.Type}, {"priority_target", Int64.Type}}, "en-US")
 				in
 				    Typed

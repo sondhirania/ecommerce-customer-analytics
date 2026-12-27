@@ -157,6 +157,14 @@
           {
             "show": false
           }
+        ],
+        "padding": [
+          {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          }
         ]
       }
     },
@@ -164,7 +172,7 @@
       "*": {
         "labels": [
           {
-            "fontSize": 22,
+            "fontSize": 18,
             "color": {
               "solid": {
                 "color": "#191919"
@@ -227,7 +235,7 @@
         ],
         "values": [
           {
-            "fontSize": 8
+            "fontSize": 9
           }
         ]
       }

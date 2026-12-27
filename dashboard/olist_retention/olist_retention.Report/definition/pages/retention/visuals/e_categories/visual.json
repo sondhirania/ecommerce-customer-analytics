@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "order_items.category",
-              "nativeQueryRef": "category"
+              "nativeQueryRef": "category",
+              "displayName": "Category"
             }
           ]
         },
@@ -45,10 +46,29 @@
                 }
               },
               "queryRef": "order_items.Category Revenue",
-              "nativeQueryRef": "Category Revenue"
+              "nativeQueryRef": "Category Revenue",
+              "displayName": "Revenue"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "order_items"
+                  }
+                },
+                "Property": "Category Revenue"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {},
@@ -66,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Health & beauty, watches & gifts, and bed/bath lead revenue'"
+                  "Value": "'Top 10 categories by revenue'"
                 }
               }
             },

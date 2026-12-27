@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "orders.delivery_bucket",
-              "nativeQueryRef": "delivery_bucket"
+              "nativeQueryRef": "delivery_bucket",
+              "displayName": "Delivery"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "orders.Avg Review",
-              "nativeQueryRef": "Avg Review"
+              "nativeQueryRef": "Avg Review",
+              "displayName": "Avg review"
             }
           ]
         },
@@ -112,7 +114,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Each extra day late costs stars: 4.29 on time vs 1.67 at 8-14 days late'"
+                  "Value": "'Late orders lose stars: 4.29 on time vs 1.67 late'"
                 }
               }
             },

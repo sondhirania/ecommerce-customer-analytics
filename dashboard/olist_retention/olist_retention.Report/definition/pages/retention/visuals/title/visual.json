@@ -6,7 +6,7 @@
     "y": 10,
     "z": 0,
     "width": 560,
-    "height": 60,
+    "height": 66,
     "tabOrder": 0
   },
   "visual": {
@@ -21,7 +21,7 @@
                   {
                     "value": "Olist Customer Retention",
                     "textStyle": {
-                      "fontSize": "20pt",
+                      "fontSize": "18pt",
                       "fontWeight": "bold",
                       "color": "#191919"
                     }
@@ -33,7 +33,7 @@
                   {
                     "value": "Who comes back, why, and who should marketing target?",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
                       "color": "#666666"
                     }
                   }

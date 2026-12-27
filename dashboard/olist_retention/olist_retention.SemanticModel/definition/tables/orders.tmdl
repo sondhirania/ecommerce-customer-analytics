@@ -114,6 +114,7 @@ table orders
 				let
 				    Source = Csv.Document(File.Contents(DataFolder & "orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    Typed = Table.TransformColumnTypes(Headers, {{"order_id", text}, {"customer_unique_id", text}, {"purchase_date", date}, {"state", text}, {"order_value", number}, {"product_value", number}, {"freight_value", number}, {"items", Int64.Type}, {"delivery_days", Int64.Type}, {"days_late", Int64.Type}, {"is_late", Int64.Type}, {"delivery_bucket", text}, {"review_score", number}, {"payment_type", text}, {"category", text}, {"in_full_month", Int64.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Headers, {{"order_id", type text}, {"customer_unique_id", type text}, {"purchase_date", type date}, {"state", type text}, {"order_value", type number}, {"product_value", type number}, {"freight_value", type number}, {"items", Int64.Type}, {"delivery_days", Int64.Type}, {"days_late", Int64.Type}, {"is_late", Int64.Type}, {"delivery_bucket", type text}, {"review_score", type number}, {"payment_type", type text}, {"category", type text}, {"in_full_month", Int64.Type}}, "en-US"),
+				    Pretty = Table.TransformColumns(Typed, {{"category", each if _ = null then null else Text.Proper(Text.Replace(_, "_", " ")), type text}})
 				in
-				    Typed
+				    Pretty

@@ -39,6 +39,6 @@ table cohort_retention
 				    Source = Csv.Document(File.Contents(DataFolder & "cohort_retention.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    Short = Table.TransformColumns(Headers, {{"cohort_month", each Text.Start(_, 7)}}),
-				    Typed = Table.TransformColumnTypes(Short, {{"cohort_month", text}, {"month_number", Int64.Type}, {"cohort_size", Int64.Type}, {"active_customers", Int64.Type}, {"retention_pct", number}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Short, {{"cohort_month", type text}, {"month_number", Int64.Type}, {"cohort_size", Int64.Type}, {"active_customers", Int64.Type}, {"retention_pct", type number}}, "en-US")
 				in
 				    Typed

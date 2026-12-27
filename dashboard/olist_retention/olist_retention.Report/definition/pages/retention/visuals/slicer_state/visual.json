@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "customers.state",
-              "nativeQueryRef": "state"
+              "nativeQueryRef": "state",
+              "displayName": "State"
             }
           ]
         }

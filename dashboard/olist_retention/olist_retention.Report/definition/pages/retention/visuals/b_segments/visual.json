@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "customers.segment",
-              "nativeQueryRef": "segment"
+              "nativeQueryRef": "segment",
+              "displayName": "Segment"
             }
           ]
         },
@@ -63,6 +64,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "customers"
+                  }
+                },
+                "Property": "segment"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {

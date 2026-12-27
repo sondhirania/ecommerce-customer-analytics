@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "customers.segment",
-              "nativeQueryRef": "segment"
+              "nativeQueryRef": "segment",
+              "displayName": "Segment"
             }
           ]
         }

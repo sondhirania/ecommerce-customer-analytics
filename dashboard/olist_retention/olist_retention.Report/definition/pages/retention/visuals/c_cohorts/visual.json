@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "cohort_retention.cohort_month",
-              "nativeQueryRef": "cohort_month"
+              "nativeQueryRef": "cohort_month",
+              "displayName": "First order"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "cohort_retention.month_number",
-              "nativeQueryRef": "month_number"
+              "nativeQueryRef": "month_number",
+              "displayName": "Months later"
             }
           ]
         },
@@ -63,7 +65,8 @@
                 }
               },
               "queryRef": "cohort_retention.Retention %",
-              "nativeQueryRef": "Retention %"
+              "nativeQueryRef": "Retention %",
+              "displayName": "Retained"
             }
           ]
         }
@@ -126,7 +129,8 @@
                   "matchingOption": 1
                 }
               }
-            ]
+            ],
+            "metadata": "cohort_retention.Retention %"
           }
         }
       ]
@@ -245,48 +249,6 @@
                       {
                         "Literal": {
                           "Value": "6L"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "7L"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "8L"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "9L"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "10L"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "11L"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "12L"
                         }
                       }
                     ]

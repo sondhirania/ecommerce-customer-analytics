@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Dates.Date",
-              "nativeQueryRef": "Date"
+              "nativeQueryRef": "Date",
+              "displayName": "Order date"
             }
           ]
         }

@@ -81,9 +81,9 @@ Priority Targets = CALCULATE ( COUNTROWS ( customers ), customers[priority_targe
 
 Category Revenue = SUM ( order_items[price] )
 
-% of Customers = DIVIDE ( [Customers], CALCULATE ( [Customers], ALL ( customers[segment] ) ) )
+% of Customers = DIVIDE ( [Customers], CALCULATE ( [Customers], REMOVEFILTERS ( customers[segment], customers[segment_order] ) ) )
 
-% of Revenue = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALL ( customers[segment] ) ) )
+% of Revenue = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], REMOVEFILTERS ( customers[segment], customers[segment_order] ) ) )
 ```
 
 Format the `%` measures as **Percentage, 2 decimals**, and `Total Revenue` / `AOV` as currency (R$).
@@ -91,7 +91,7 @@ Format the `%` measures as **Percentage, 2 decimals**, and `Total Revenue` / `AO
 **What each one does (for your interview):**
 - **`DIVIDE`** instead of `/`: it returns blank instead of an error when dividing by 0.
 - **`CALCULATE`** changes the filter for one calculation, e.g. "count customers, but only where `is_repeat` = 1".
-- **`ALL(customers[segment])`** removes the segment filter, which gives the grand total to divide by. That's how a share-of-total works.
+- **`REMOVEFILTERS(...)`** removes the segment filter, which gives the grand total to divide by. That's how a share-of-total works. Both `segment` and `segment_order` have to be listed: because `segment` is sorted by `segment_order`, the chart filters both columns, and removing only one gives 100% on every bar (I hit this bug on the first try).
 - **`Retention %`** sums active customers and cohort sizes *before* dividing. This is a **weighted** average: big cohorts count more. Averaging the percentages directly would let a cohort of 700 count as much as one of 7,000.
 
 ## 5. Layout (16:9 page)
@@ -134,22 +134,22 @@ Format the `%` measures as **Percentage, 2 decimals**, and `Total Revenue` / `AO
 
 ### C. Cohort retention (Matrix)
 - Rows: `cohort_retention[cohort_month]`
-- Columns: `cohort_retention[month_number]`, filtered to 1-12
+- Columns: `cohort_retention[month_number]`, filtered to 1-6 so the matrix stays readable (later months are all under 0.5% too)
 - Values: `Retention %`
-- **Conditional formatting → Background color → Gradient**, one colour from light (`#cce3fd`) to dark (`#1757ac`). Use a single hue, so darker simply means "more retained".
+- **Conditional formatting → Background color → Gradient**, one colour from light (`#eef5fe`) to mid blue (`#5c9ee8`), light enough that the black numbers stay readable. Use a single hue, so darker simply means "more retained".
 - Title: *Under 1% of any cohort buys again in a later month*
 
 ### D. Delivery delay vs review (Clustered column chart)
 - X-axis: `orders[delivery_bucket]`
 - Y-axis: `Avg Review`
 - Tooltips: `Total Orders`, `Bad Review %`
-- Title: *Each extra day late costs stars: 4.29 on time vs 1.67 at 8-14 days late*
+- Title: *Late orders lose stars: 4.29 on time vs 1.67 late*
 
 ### E. Top categories (Bar chart)
 - Y-axis: `order_items[category]`
 - X-axis: `Category Revenue`
 - Filter: **Top N = 10** by `Category Revenue`
-- Title: *Health & beauty, watches & gifts, and bed/bath lead revenue*
+- Title: *Top 10 categories by revenue*
 
 ### Colours
 - Main series: blue `#257de0`. Second series (B, % of Revenue): orange `#f47230`.
