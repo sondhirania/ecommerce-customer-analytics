@@ -1,125 +1,116 @@
 # E-commerce Customer Retention & Churn Analysis (Olist)
 
+**Why do 98% of Olist's customers never come back, and who should marketing target to change that?**
+
+**Tools:** MySQL · Python (pandas, scikit-learn, matplotlib, seaborn) · Jupyter · Power BI (DAX)
+
 ![Power BI dashboard](dashboard/dashboard.png)
 
-## Business question
+## Results at a glance
 
-Olist is a Brazilian online marketplace. Almost all of its customers buy once and never come back.
-I wanted to answer three things:
-
-1. How bad is retention, really?
-2. What separates the customers who do come back from the ones who don't?
-3. Which customers should marketing spend its budget on?
-
-**Tools:** MySQL · Python (pandas, matplotlib, seaborn, scikit-learn) · Jupyter · Power BI
+| Question | Answer |
+|---|---|
+| How many customers come back? | **2.16%** (2,015 of 93,350) ever order again on a different day |
+| Are they worth keeping? | Yes: repeat customers spend **R$ 320.74** on average vs **R$ 161.74** |
+| What drives people away? | Late delivery: reviews drop from **4.29** stars on time to **1.67** at 8–14 days late |
+| Can we predict who returns? | Partly: the model's top 10% return at **1.66x** the average rate (AUC 0.583) |
+| Who should marketing target? | **14,610** recent first-time buyers who already spend in the top 40% (avg R$ 302.46) |
 
 ## Dataset
 
-[Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) on Kaggle:
-about 100k orders from Sep 2016 to Aug 2018. I used 7 of its CSVs (orders, customers, items,
-payments, reviews, products, category names).
-The data is by Olist and shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/);
-the saved Power BI file in `dashboard/` contains a cleaned copy of it.
+[Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle):
+about 100k orders from Sep 2016 to Aug 2018 across 7 related tables. After keeping only delivered
+orders with items, there are **96,470 orders from 93,350 customers, worth R$ 15,418,395**.
 
-After cleaning (delivered orders only, with a delivery date and at least one item), there are
-**96,470 orders from 93,350 customers, worth R$ 15,418,395**.
+Two decisions mattered most:
+- **Real customers, not order IDs.** `customer_id` is new for every order, so I grouped by
+  `customer_unique_id` (the actual person). Without this, the repeat rate looks like 0%.
+- **Repeat = a second shopping day.** Some people place several orders in one session, so a
+  repeat buyer is someone who ordered on **2+ different days** (2.16%, vs 3.00% if you count any 2 orders).
 
-One thing that matters a lot here: `customer_id` is a new ID for every order, so the same person
-gets a different ID each time. I used `customer_unique_id` (the real person) for everything.
-I also counted a customer as a repeat buyer only if they ordered on **2 or more different days**,
-because some people place several orders in one checkout session, and that isn't really "coming back".
+Data by Olist, shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The saved Power BI file contains a cleaned copy.
 
 ## Method
 
 | Step | What I did | Where |
 |---|---|---|
-| 1. Load & clean | Loaded the CSVs into MySQL, checked for missing values, duplicates and odd statuses, and built one `clean_orders` view | `sql/00`–`03` |
-| 2. SQL analysis | Monthly trend, repeat rate, cohort retention, revenue by category and state, delivery delay vs review score | `sql/04`–`09` |
-| 3. RFM segmentation | Scored every customer on Recency, Frequency and Monetary value and grouped them into 6 segments | `notebooks/03_rfm_segmentation.ipynb` |
-| 4. Repeat-purchase model | Logistic regression and random forest predicting whether a customer comes back within 180 days, using only their first order. I split by time (trained on earlier customers, tested on later ones) so the model never sees the future | `notebooks/04_repeat_purchase_model.ipynb` |
-| 5. Dashboard | Power BI report with 14 DAX measures on a star schema (orders, customers, items, cohorts, a date table) | `dashboard/` |
+| 1. Load & clean | Loaded 7 CSVs into MySQL, checked missing values, duplicates and order statuses, built a `clean_orders` view | `sql/00`–`03` |
+| 2. SQL analysis | Monthly trend, repeat rate, cohort retention, revenue by category and state, delivery delay vs reviews | `sql/04`–`09` |
+| 3. RFM segmentation | Scored customers on Recency, Frequency and Monetary value; grouped them into 6 segments | `notebooks/03_rfm_segmentation.ipynb` |
+| 4. Repeat-purchase model | Logistic regression vs random forest predicting a return within 180 days from the first order only, with a time-based train/test split so the model never sees the future | `notebooks/04_repeat_purchase_model.ipynb` |
+| 5. Dashboard | One-page Power BI report: star schema, 14 DAX measures, date/state/segment slicers | `dashboard/` |
 
 ## Key findings
 
-**1. Retention is close to zero.** Only **2.16%** of customers (2,015 of 93,350) ever bought again on
-a different day. In the cohort table, the share of a month's new customers who buy again the
-next month is between **0.18% and 0.72%**, and **0.48%** overall.
+**1. Retention is close to zero.** Only 2.16% of customers ever return. Of each month's new
+customers, just **0.18–0.72%** buy again the next month (**0.48%** overall).
 
-**2. Repeat customers are worth about twice as much.** A repeat customer spends **R$ 320.74** on
-average, against **R$ 161.74** for a one-time buyer. They are 2.16% of customers but bring in
-4.19% of revenue.
+**2. Repeat customers are worth 2x.** They spend R$ 320.74 each vs R$ 161.74 for one-time buyers:
+2.16% of customers, but 4.19% of revenue.
 
-**3. Late deliveries destroy reviews.** **6.77%** of orders arrived late. On-time orders average
-**4.29 stars**, and orders 8–14 days late average **1.67**. Late customers also came back less
-(1.61% vs 2.00% within 180 days).
+**3. Late deliveries destroy reviews and loyalty.** 6.77% of orders arrive late. Reviews fall from
+**4.29** stars (on time) to **1.67** (8–14 days late), and customers whose first order was late
+return less often (**1.61%** vs **2.00%**).
 
-**4. The first order barely predicts who comes back.** The best model (logistic regression) reached
-a ROC AUC of only **0.583**. Still, the top 10% of customers it scored returned at 2.98% against
-1.80% overall (**1.66x lift**). The strongest single signal: customers who placed **2+ orders on
-their first day** returned at **5.14%**, compared to **1.94%** for everyone else.
+**4. The first order barely predicts a return, with one exception.** The best model reaches only
+**0.583** AUC, but its top 10% still return at 2.98% vs 1.80% (**1.66x lift**). Customers who place
+**2+ orders on day one** return at **5.14%** vs **1.94%** (about 2.7x).
 
-**5. Revenue is concentrated.** Black Friday month (Nov 2017) brought in R$ 1,153,229, **53.5% more**
-than October. São Paulo alone is **37.41%** of revenue, and the top 3 categories (health & beauty,
-watches & gifts, bed/bath/table) are about a quarter of all item sales.
+**5. Revenue is concentrated.** Black Friday (Nov 2017) brought in **53.5%** more revenue than October.
+São Paulo is **37.41%** of revenue, and the top 3 categories make up about a quarter of item sales.
 
 ## Recommendations
 
-1. **Target the 14,610 "priority" customers first.** These are recent first-time buyers who spent in
-   the top 40% (average R$ 302.46). They already spend like repeat customers, so turning even a few
-   of them into repeat buyers matters most.
-2. **Fix late deliveries before spending more on marketing.** A late order drops the review from 4.29
-   to around 1.7 stars and makes the customer less likely to return. Flagging sellers with late
-   orders would protect the customers marketing paid to get.
-3. **Start a follow-up campaign right after the first order.** Repeat buying is so rare that Olist
-   can't wait for people to come back on their own. Customers who place several orders on day one
-   are 2.7x more likely to return, so they are a good first test group.
-4. **Plan for Black Friday.** It is the biggest month for new customers, so it is the best time to
-   start a retention flow with them.
+1. **Target the 14,610 priority customers first.** They already spend like repeat buyers
+   (avg R$ 302.46), so each one won back is worth nearly twice a typical customer (R$ 165 average).
+2. **Fix late deliveries before spending more on acquisition.** Flag sellers with late orders,
+   since a late first order means a bad review and a lower chance of return.
+3. **Follow up right after the first order.** Customers don't come back on their own. Start with
+   those who ordered 2+ times on day one: they are 2.7x more likely to return.
+4. **Use Black Friday as the retention launch point.** It is the biggest month for new customers.
 
-**Limitations:** I can't see marketing emails, site visits or competitor prices, and those
-probably explain most of why people come back. That's why the model's AUC is low. A 2% repeat
-rate also means very few positive examples for a model to learn from.
+**Limitations:** the data has no marketing, browsing or competitor information, which likely
+explains most return behaviour. That's why the model's AUC is modest, and why I report lift
+(what marketing can actually use) alongside it.
 
 ## Dashboard
 
-The Power BI report is one page with KPI cards, the monthly revenue trend, segment shares, a
-cohort retention heatmap, delivery delay vs review score, and the top 10 categories. Each chart's
-title states the finding instead of just naming the chart. Slicers for date, state and segment
-filter the cards and charts. The cohort heatmap is pre-computed in SQL, so it always shows all customers.
+Each chart's title states its finding, so the page reads as a summary. Slicers filter the cards and
+charts. The cohort heatmap is pre-computed in SQL and always shows all customers.
 
-- `dashboard/olist_retention.pbix`: open in Power BI Desktop (the data is already loaded)
-- `dashboard/olist_retention/`: the same report as a Power BI Project (PBIP), saved as text so
-  changes show up in git. `scripts/make_pbip.py` generates it.
-- `dashboard/dashboard_spec.md`: every DAX measure, the layout, and the numbers to check against
+- `dashboard/olist_retention.pbix`: open in Power BI Desktop (data included)
+- `dashboard/olist_retention/`: the same report as a Power BI Project (text files, diff-able in git),
+  generated by `scripts/make_pbip.py`
+- `dashboard/dashboard_spec.md`: every DAX measure, the layout, and check values
 
 ## Project structure
 
 ```
-data/         raw Kaggle CSVs (not on GitHub, see data/README.md)
-sql/          database setup (00-03) and analysis queries (04-11)
+data/         raw Kaggle CSVs (not in git, see data/README.md)
+sql/          setup (00-03) and analysis queries (04-11)
 notebooks/    RFM segmentation and the repeat-purchase model
 scripts/      setup, loading, running SQL, Power BI export
-outputs/      charts, plus clean CSVs for Power BI (CSVs not on GitHub)
+outputs/      charts, plus clean CSVs for Power BI (CSVs not in git)
 dashboard/    Power BI report, spec and screenshots
 ```
 
 ## How to run it
 
-Download the data first: see [data/README.md](data/README.md). You need Python 3 and MySQL 8+.
+Download the data first ([data/README.md](data/README.md)). Needs Python 3 and MySQL 8+.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env              # then set DB_PASSWORD in .env
-zsh scripts/setup_mysql.sh        # asks for your MySQL root password
+zsh scripts/setup_mysql.sh        # creates the database and user (asks for MySQL root password)
 python scripts/check_setup.py     # should print OK for everything
 python scripts/load_data.py       # create tables and load the CSVs
 python scripts/run_sql.py sql/03_clean_orders.sql   # build the clean_orders view
-python scripts/run_sql.py sql/05_repeat_rate.sql    # or any analysis file 02-11
+python scripts/run_sql.py sql/05_repeat_rate.sql    # any analysis file 02-11
 jupyter lab                       # run notebooks/03 and 04
 python scripts/export_powerbi.py  # clean CSVs for Power BI -> outputs/
 ```
 
-To rebuild the dashboard from your own run, copy the 4 CSVs from `outputs/` to `C:\olist\`, open
+To rebuild the dashboard, copy the 4 CSVs from `outputs/` to `C:\olist\`, open
 `dashboard/olist_retention/olist_retention.pbip` in Power BI Desktop and click **Refresh**.
